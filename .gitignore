@@ -1,0 +1,4 @@
+node_modules/
+target/
+public/game.js
+public/game.js.LEGAL.txt

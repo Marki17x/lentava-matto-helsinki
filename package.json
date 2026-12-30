@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.18.0",
+    "esbuild": "^0.25.10",
+    "three": "^0.180.0"
+  },
+  "name": "myotatuuli",
+  "scripts": {
+    "build": "esbuild game.js --bundle --minify --outfile=public/game.js",
+    "test": "node check.mjs && node ragtest.mjs"
+  },
+  "type": "module"
+}

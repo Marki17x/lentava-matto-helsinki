@@ -41,13 +41,13 @@ struct State {
     yaw: f32,
     pitch: f32,
     speed: f32,
-    bank: f32,       // kallistus: positiivinen = oikealle kääntyminen
-    roll: f32,       // temppupyörähdyksen kulma radiaaneina
-    roll_t: f32,     // temppua jäljellä sekunteina (0 = ei temppua)
+    bank: f32,   // kallistus: positiivinen = oikealle kääntyminen
+    roll: f32,   // temppupyörähdyksen kulma radiaaneina
+    roll_t: f32, // temppua jäljellä sekunteina (0 = ei temppua)
     roll_dir: f32,
     trick_cool: f32, // jäähdytys temppujen välillä
     bump_cool: f32,
-    shake: f32,      // kameran tärinä 0..1
+    shake: f32, // kameran tärinä 0..1
     score: i32,
     time: f32,
     mode: i32, // 0 = kierros, 1 = vapaa lento
@@ -227,7 +227,8 @@ pub extern "C" fn core_step(dt_raw: f32, steer_x: f32, steer_y: f32, boost: i32)
 
         // --- ohjaus ---
         // Kääntymisnopeus hieman hitaampi kovassa vauhdissa.
-        let turn_rate = 1.12 - 0.25 * ((S.speed - CRUISE_SPEED) / (BOOST_SPEED - CRUISE_SPEED)).clamp(0.0, 1.0);
+        let turn_rate =
+            1.12 - 0.25 * ((S.speed - CRUISE_SPEED) / (BOOST_SPEED - CRUISE_SPEED)).clamp(0.0, 1.0);
         S.yaw -= sx * turn_rate * dt;
         if sy.abs() > 0.02 {
             S.pitch = clamp(S.pitch + sy * 1.55 * dt, -0.62, 0.62);
@@ -237,7 +238,11 @@ pub extern "C" fn core_step(dt_raw: f32, steer_x: f32, steer_y: f32, boost: i32)
         S.bank = approach(S.bank, sx, 5.0, dt);
 
         // --- nopeus ---
-        let target_speed = if boost != 0 { BOOST_SPEED } else { CRUISE_SPEED };
+        let target_speed = if boost != 0 {
+            BOOST_SPEED
+        } else {
+            CRUISE_SPEED
+        };
         let accel = if boost != 0 { 0.85 } else { 1.4 };
         S.speed = approach(S.speed, target_speed, accel, dt);
 
@@ -471,3 +476,5 @@ pub extern "C" fn core_gem_taken(i: i32) -> i32 {
 pub extern "C" fn core_magic() -> i32 {
     0x4D415454 // "MATT"
 }
+
+mod harbor;
