@@ -1,0 +1,15 @@
+[package]
+name = "matto-core"
+version = "0.1.0"
+edition = "2021"
+description = "Lentävä matto Helsinki — pelin ydinlogiikka (lentofysiikka, törmäykset, pisteet) Rustilla, käännetty WebAssemblyksi."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1
